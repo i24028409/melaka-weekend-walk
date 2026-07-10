@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Melaka river cruise illustration">
+  <rect width="400" height="300" fill="#F6E7D0"/>
+  <g stroke="#1F2A44" stroke-width="3">
+    <rect x="30" y="70" width="90" height="100" fill="#B9442F"/>
+    <rect x="120" y="86" width="80" height="84" fill="#FFF4E6"/>
+    <rect x="200" y="70" width="90" height="100" fill="#007C89"/>
+    <rect x="290" y="90" width="80" height="80" fill="#D9A441"/>
+    <path d="M24 70 L75 46 L126 70 Z" fill="#9E3524"/>
+    <path d="M194 70 L245 46 L296 70 Z" fill="#1F2A44"/>
+  </g>
+  <rect x="0" y="170" width="400" height="130" fill="#007C89"/>
+  <path d="M0 170 H400" stroke="#FFF4E6" stroke-width="3" opacity="0.6"/>
+  <g opacity="0.5" stroke="#FFF4E6" stroke-width="3" fill="none">
+    <path d="M50 220 q24 10 48 0"/>
+    <path d="M290 250 q24 10 48 0"/>
+  </g>
+  <g transform="translate(120,196)">
+    <path d="M0 26 L160 26 L142 52 L18 52 Z" fill="#1F2A44"/>
+    <rect x="24" y="0" width="112" height="28" rx="9" fill="#D9A441" stroke="#1F2A44" stroke-width="3"/>
+    <rect x="40" y="8" width="16" height="13" fill="#FFF4E6"/>
+    <rect x="72" y="8" width="16" height="13" fill="#FFF4E6"/>
+    <rect x="104" y="8" width="16" height="13" fill="#FFF4E6"/>
+  </g>
+</svg>

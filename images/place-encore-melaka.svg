@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Encore Melaka theatre building illustration">
+  <!-- Original artwork for the Melaka Weekend Walk coursework prototype -->
+  <rect width="480" height="320" fill="#F6E7D0"/>
+  <!-- dusk sky -->
+  <rect x="0" y="0" width="480" height="150" fill="#20315C"/>
+  <rect x="0" y="150" width="480" height="40" fill="#3A4C7E"/>
+  <circle cx="86" cy="66" r="22" fill="#F6E7D0"/>
+  <circle cx="78" cy="60" r="20" fill="#20315C"/>
+  <g fill="#F6E7D0">
+    <circle cx="180" cy="46" r="2"/><circle cx="236" cy="76" r="2"/>
+    <circle cx="300" cy="40" r="2"/><circle cx="418" cy="70" r="2"/>
+    <circle cx="356" cy="96" r="2"/><circle cx="140" cy="102" r="2"/>
+  </g>
+  <!-- waterfront promenade -->
+  <rect x="0" y="252" width="480" height="18" fill="#E9D7BC"/>
+  <rect x="0" y="270" width="480" height="50" fill="#007C89"/>
+  <path d="M40 292q14-7 28 0M180 302q14-7 28 0M330 288q14-7 28 0" stroke="#7FD3DB" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <!-- theatre: marine-blue base volume -->
+  <rect x="96" y="176" width="288" height="76" rx="6" fill="#20315C" stroke="#1F2A44" stroke-width="2.5"/>
+  <!-- white curved facade panels, porcelain-tile feel -->
+  <g fill="#FFF4E6" stroke="#1F2A44" stroke-width="2.5">
+    <path d="M110 252v-52q30-34 60 0v52z"/>
+    <path d="M180 252v-64q30-38 60 0v64z"/>
+    <path d="M250 252v-52q30-34 60 0v52z"/>
+    <path d="M318 252v-40q24-26 48 0v40z"/>
+  </g>
+  <!-- panel seam lines -->
+  <g stroke="#B9BFD6" stroke-width="2" opacity="0.9">
+    <path d="M140 206v46M210 196v56M280 206v46M342 218v34"/>
+    <path d="M124 216v36M156 216v36M194 208v44M226 208v44M264 216v36M296 216v36"/>
+  </g>
+  <!-- glowing entrance canopy -->
+  <path d="M214 252v-30q26-20 52 0v30z" fill="#D9A441" stroke="#1F2A44" stroke-width="2.5"/>
+  <rect x="230" y="234" width="20" height="18" fill="#FFF4E6" stroke="#1F2A44" stroke-width="2"/>
+  <!-- reflections in the water -->
+  <path d="M150 272v22M240 272v30M330 272v22" stroke="#F6E7D0" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  <path d="M240 272v18" stroke="#D9A441" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <!-- promenade lamp posts -->
+  <g stroke="#1F2A44" stroke-width="2.5">
+    <line x1="52" y1="252" x2="52" y2="216"/><circle cx="52" cy="212" r="5" fill="#D9A441"/>
+    <line x1="428" y1="252" x2="428" y2="216"/><circle cx="428" cy="212" r="5" fill="#D9A441"/>
+  </g>
+</svg>

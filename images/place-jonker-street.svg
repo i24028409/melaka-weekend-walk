@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Jonker Street night market illustration">
+  <rect width="480" height="320" fill="#1F2A44"/>
+  <g stroke="#10192E" stroke-width="3">
+    <rect x="30" y="120" width="130" height="160" fill="#F6E7D0"/>
+    <rect x="180" y="140" width="120" height="140" fill="#EAD9BD"/>
+    <rect x="320" y="120" width="130" height="160" fill="#F0E2C8"/>
+    <path d="M24 120 L95 88 L166 120 Z" fill="#B9442F"/>
+    <path d="M174 140 L240 110 L306 140 Z" fill="#007C89"/>
+    <path d="M314 120 L385 88 L456 120 Z" fill="#D9A441"/>
+    <rect x="55" y="150" width="24" height="34" fill="#D9A441"/>
+    <rect x="105" y="150" width="24" height="34" fill="#D9A441"/>
+    <rect x="205" y="168" width="22" height="30" fill="#D9A441"/>
+    <rect x="250" y="168" width="22" height="30" fill="#D9A441"/>
+    <rect x="345" y="150" width="24" height="34" fill="#D9A441"/>
+    <rect x="395" y="150" width="24" height="34" fill="#D9A441"/>
+  </g>
+  <!-- lantern strings -->
+  <path d="M10 60 Q240 110 470 60" fill="none" stroke="#D9A441" stroke-width="3"/>
+  <g fill="#B9442F" stroke="#D9A441" stroke-width="3">
+    <ellipse cx="90" cy="86" rx="16" ry="20"/>
+    <ellipse cx="190" cy="98" rx="16" ry="20"/>
+    <ellipse cx="290" cy="98" rx="16" ry="20"/>
+    <ellipse cx="390" cy="86" rx="16" ry="20"/>
+  </g>
+  <!-- market stalls -->
+  <g stroke="#10192E" stroke-width="3">
+    <rect x="90" y="238" width="90" height="42" fill="#B9442F"/>
+    <path d="M82 238 L135 214 L188 238 Z" fill="#D9A441"/>
+    <rect x="300" y="238" width="90" height="42" fill="#007C89"/>
+    <path d="M292 238 L345 214 L398 238 Z" fill="#FFF4E6"/>
+  </g>
+  <rect x="0" y="280" width="480" height="40" fill="#141C33"/>
+  <path d="M20 280 H460" stroke="#D9A441" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+</svg>

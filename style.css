@@ -1,0 +1,1458 @@
+/* ================================================================
+   MELAKA WEEKEND WALK — STYLESHEET
+   Editorial heritage travel-guide design system.
+
+   Contents:
+    1. Design tokens (day palette, type, rhythm)
+    2. Night mode tokens (body.night-mode)
+    3. Base & typography
+    4. Shared pieces: shell, kickers, section heads, CTAs, stamps
+    5. Masthead & navigation
+    6. Cover (hero) + ticket strip
+    7. Field notes (about)
+    8. Route timeline (itinerary) + luggage-tag filters
+    9. Weekend style picker + journal
+   10. Editorial place features
+   11. Mood board gallery
+   12. Video reel
+   13. Margin-note tips
+   14. Trip interest slip (contact form)
+   15. Footer
+   16. Back-to-top & appear animation
+   17. Responsive breakpoints
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   1. DESIGN TOKENS — day palette
+   Heritage-inspired colours; “pace” spacing scale echoes the
+   walking theme; “lift” shadows; “curve” radii.
+   ---------------------------------------------------------------- */
+:root{
+  /* Melaka heritage palette */
+  --brick:  #B9442F;   /* Terracotta Red — primary */
+  --brick-deep: #8F2F1E;
+  --river:  #007C89;   /* River Teal — secondary */
+  --river-deep: #045E68;
+  --paper:  #FFF4E6;   /* Heritage Cream — background */
+  --sand:   #F6E7D0;   /* Soft Sand — surface */
+  --ink:    #1F2A44;   /* Deep Navy — text */
+  --ink-soft: #4A5470; /* muted text */
+  --gilt:   #D9A441;   /* Warm Gold — accent */
+  --hairline: #E3CFAF; /* borders / rules */
+
+  /* typography */
+  --type-display: 'Playfair Display', 'Georgia', serif;
+  --type-body: 'Lato', 'Helvetica Neue', sans-serif;
+
+  /* walking-pace spacing scale */
+  --pace-xs: 0.5rem;
+  --pace-s:  1rem;
+  --pace-m:  1.75rem;
+  --pace-l:  3rem;
+  --pace-xl: 5rem;
+
+  /* corners & elevation */
+  --curve-s: 6px;
+  --curve-m: 14px;
+  --lift-1: 0 3px 14px rgba(31, 42, 68, 0.10);
+  --lift-2: 0 14px 34px rgba(31, 42, 68, 0.16);
+
+  --shell-max: 1120px;
+  --tick: 220ms ease;
+}
+
+/* ----------------------------------------------------------------
+   2. NIGHT MODE — body.night-mode
+   A calm evening-planning palette: deep navy/charcoal surfaces,
+   warm gold highlights, soft cream text, teal accents.
+   Toggled by JavaScript and remembered via localStorage.
+   ---------------------------------------------------------------- */
+body.night-mode{
+  --brick:  #E06A4F;
+  --brick-deep: #C24F39;
+  --river:  #3FB3BE;
+  --river-deep: #2A98A3;
+  --paper:  #151C30;   /* deep navy background */
+  --sand:   #1E2740;   /* charcoal-navy surface */
+  --ink:    #F4E9D8;   /* soft cream text */
+  --ink-soft: #C0B49C;
+  --gilt:   #E4B65C;   /* warmer gold for dark ground */
+  --hairline: #33405F;
+  --lift-1: 0 3px 14px rgba(0, 0, 0, 0.45);
+  --lift-2: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+/* ----------------------------------------------------------------
+   3. BASE & TYPOGRAPHY
+   ---------------------------------------------------------------- */
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+/* Keep anchored section headings visible below the sticky masthead. */
+section[id]{ scroll-margin-top: 5.75rem; }
+
+body{
+  margin: 0;
+  font-family: var(--type-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  transition: background-color var(--tick), color var(--tick);
+}
+
+img{ max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3{
+  font-family: var(--type-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 var(--pace-s);
+  letter-spacing: 0.01em;
+}
+
+p{ margin: 0 0 var(--pace-s); }
+
+a{ color: inherit; }
+
+:focus-visible{
+  outline: 3px solid var(--gilt);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{ transition: none !important; animation: none !important; }
+}
+
+/* ----------------------------------------------------------------
+   4. SHARED PIECES
+   ---------------------------------------------------------------- */
+.shell{
+  width: min(var(--shell-max), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* small caps kicker label above headings (Repetition: used in
+   every section to bind the page together) */
+.kicker-tag{
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--river);
+  margin-bottom: var(--pace-xs);
+}
+.kicker-tag--gold{ color: var(--gilt); }
+
+.section-head{
+  max-width: 640px;
+  margin-bottom: var(--pace-l);
+}
+.section-title{
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+}
+/* gold pen-stroke rule under every section title (Repetition) */
+.section-title::after{
+  content: "";
+  display: block;
+  width: 74px;
+  height: 3px;
+  margin-top: 0.7rem;
+  background: linear-gradient(90deg, var(--gilt) 60%, transparent);
+  border-radius: 2px;
+}
+.section-lede{ color: var(--ink-soft); }
+
+/* call-to-action links: squared editorial buttons, not pills */
+.walk-cta{
+  display: inline-block;
+  padding: 0.8rem 1.7rem;
+  font-family: var(--type-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--curve-s);
+  border: 2px solid var(--brick);
+  cursor: pointer;
+  transition: background-color var(--tick), color var(--tick),
+              transform var(--tick), box-shadow var(--tick);
+}
+.walk-cta--solid{
+  background: var(--brick);
+  color: #FFF4E6;
+}
+.walk-cta--solid:hover{
+  background: var(--brick-deep);
+  border-color: var(--brick-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--lift-1);
+}
+.walk-cta--line{
+  background: transparent;
+  color: var(--brick);
+}
+.walk-cta--line:hover{
+  background: var(--brick);
+  color: #FFF4E6;
+  transform: translateY(-2px);
+}
+
+/* rubber-stamp tags (Heritage / Photo Spot / Food Street …) */
+.stamp-row{
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+.stamp{
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.26rem 0.65rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-1.2deg);
+}
+.stamp--heritage{ color: var(--brick); }
+.stamp--photo{ color: var(--river); }
+.stamp--food{ color: var(--gilt); }
+.stamp--river{ color: var(--river-deep); }
+.stamp--budget{ color: var(--ink-soft); }
+.stamp--culture{ color: var(--brick); border-style: dashed; }
+body.night-mode .stamp--food{ color: var(--gilt); }
+
+/* ----------------------------------------------------------------
+   5. MASTHEAD & NAVIGATION
+   ---------------------------------------------------------------- */
+.masthead{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.masthead-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pace-s);
+  padding-block: 0.85rem;
+}
+
+/* thin double gold rule — the magazine masthead line */
+.masthead-rule{
+  height: 5px;
+  border-top: 2px solid var(--gilt);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.wordmark{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--brick);
+}
+.wordmark-text{
+  font-family: var(--type-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.wordmark-text em{
+  font-style: italic;
+  color: var(--brick);
+}
+
+.trail-nav{
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+.trail-link{
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding-block: 0.3rem;
+  border-bottom: 2px solid transparent;
+  transition: color var(--tick), border-color var(--tick);
+}
+.trail-link:hover{ color: var(--brick); }
+/* active-section highlight set by JS scroll spy */
+.trail-link.on-route{
+  color: var(--brick);
+  border-bottom-color: var(--gilt);
+}
+.nav-plan{ padding: 0.55rem 1.1rem; font-size: 0.8rem; }
+
+.masthead-tools{
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.night-toggle{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--hairline);
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--tick), background-color var(--tick);
+}
+.night-toggle:hover{ border-color: var(--gilt); }
+.night-toggle .glyph-moon{ display: none; }
+body.night-mode .night-toggle .glyph-moon{ display: block; }
+body.night-mode .night-toggle .glyph-sun{ display: none; }
+
+/* hamburger — hidden on desktop */
+.menu-toggle{
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--hairline);
+  border-radius: var(--curve-s);
+  background: var(--sand);
+  cursor: pointer;
+}
+.menu-bar{
+  width: 20px;
+  height: 2px;
+  margin-inline: auto;
+  background: var(--ink);
+  transition: transform var(--tick), opacity var(--tick);
+}
+body.menu-open .menu-bar:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+body.menu-open .menu-bar:nth-child(2){ opacity: 0; }
+body.menu-open .menu-bar:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+/* ----------------------------------------------------------------
+   6. COVER (HERO) + TICKET STRIP
+   Asymmetric editorial cover: 7/5 column split, offset gold
+   frame behind the illustration.
+   ---------------------------------------------------------------- */
+.cover{
+  padding-block: var(--pace-xl) var(--pace-l);
+  overflow: hidden;
+}
+
+.cover-grid{
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--pace-l);
+  align-items: center;
+}
+
+.cover-title{
+  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+  font-weight: 700;
+}
+.title-brick{ color: var(--brick); }
+/* hand-drawn gold underline on “Weekend” */
+.title-under{
+  position: relative;
+  white-space: nowrap;
+}
+.title-under::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.06em;
+  height: 0.28em;
+  background: var(--gilt);
+  opacity: 0.45;
+  z-index: -1;
+  transform: skewX(-8deg);
+}
+
+.cover-sub{
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 34rem;
+}
+
+.cover-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pace-s);
+  margin-block: var(--pace-m) var(--pace-s);
+}
+
+.cover-footnote{
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.cover-art{
+  position: relative;
+  margin: 0;
+}
+/* offset gold frame behind the illustration (layered treatment) */
+.cover-frame{
+  position: absolute;
+  inset: -16px -16px 16px 16px;
+  border: 2px solid var(--gilt);
+  border-radius: var(--curve-m);
+  z-index: -1;
+}
+.cover-art img{
+  border-radius: var(--curve-m);
+  border: 1.5px solid var(--hairline);
+  box-shadow: var(--lift-2);
+}
+/* travel-note caption pinned under the art */
+.cover-note{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: var(--pace-s);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--river-deep);
+  background: var(--sand);
+  border: 1.5px dashed var(--river);
+  border-radius: var(--curve-s);
+  transform: rotate(-1deg);
+}
+body.night-mode .cover-note{ color: var(--river); }
+
+/* two joined route tickets under the cover */
+.ticket-strip{
+  display: flex;
+  align-items: stretch;
+  margin-top: var(--pace-xl);
+}
+.ticket{
+  flex: 1;
+  background: var(--sand);
+  border: 1.5px solid var(--hairline);
+  padding: var(--pace-m);
+  position: relative;
+}
+.ticket:first-child{ border-radius: var(--curve-m) 0 0 var(--curve-m); }
+.ticket:last-child{ border-radius: 0 var(--curve-m) var(--curve-m) 0; }
+/* perforation between the two tickets */
+.ticket-join{
+  width: 0;
+  border-left: 2px dashed var(--gilt);
+  margin-block: 12px;
+}
+.ticket-day{
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FFF4E6;
+  background: var(--river);
+  padding: 0.22rem 0.6rem;
+  border-radius: 3px;
+  margin-bottom: 0.6rem;
+}
+.ticket:last-child .ticket-day{ background: var(--brick); }
+.ticket-title{ font-size: 1.35rem; margin-bottom: 0.35rem; }
+.ticket-route{
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* ----------------------------------------------------------------
+   7. FIELD NOTES (ABOUT)
+   Three staggered notes pinned along a dashed line — Proximity
+   groups pin + title + text; stagger breaks the card-grid feel.
+   ---------------------------------------------------------------- */
+.why{ padding-block: var(--pace-xl); }
+
+.note-trail{
+  position: relative;
+  display: grid;
+  gap: var(--pace-m);
+  padding-left: 2rem;
+}
+/* the dashed trail running down the left */
+.note-trail::before{
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 2px dashed var(--gilt);
+}
+
+.field-note{
+  position: relative;
+  max-width: 560px;
+  background: var(--sand);
+  border: 1.5px solid var(--hairline);
+  border-left: 4px solid var(--brick);
+  border-radius: 0 var(--curve-m) var(--curve-m) 0;
+  padding: var(--pace-m);
+  box-shadow: var(--lift-1);
+}
+/* alternate notes shift right — the stagger */
+.field-note--shift{ margin-left: clamp(0rem, 12vw, 9rem); }
+
+.note-pin{
+  position: absolute;
+  left: -2.55rem;
+  top: 1.4rem;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--type-body);
+  color: #FFF4E6;
+  background: var(--river);
+  border: 2px solid var(--paper);
+  /* teardrop map-pin shape: circle with one squared corner */
+  border-radius: 50% 50% 50% 4px;
+}
+.field-note:nth-child(2) .note-pin{ background: var(--brick); }
+.field-note:nth-child(3) .note-pin{ background: var(--gilt); }
+
+.note-title{ font-size: 1.3rem; }
+.field-note p{ margin: 0; color: var(--ink-soft); }
+
+/* ----------------------------------------------------------------
+   8. ROUTE TIMELINE (ITINERARY)
+   ---------------------------------------------------------------- */
+.route{
+  padding-block: var(--pace-xl);
+  background:
+    linear-gradient(var(--sand), var(--sand));
+  border-block: 1.5px solid var(--hairline);
+}
+
+/* luggage-tag filter chips: angled corner + hole, like a real tag */
+.tag-rack{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: var(--pace-l);
+}
+.luggage-tag{
+  position: relative;
+  padding: 0.55rem 1.1rem 0.55rem 1.7rem;
+  font-family: var(--type-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1.5px solid var(--hairline);
+  border-radius: 3px;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  cursor: pointer;
+  transition: background-color var(--tick), color var(--tick), border-color var(--tick);
+}
+/* the string hole */
+.luggage-tag::before{
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hairline);
+  transform: translateY(-50%);
+  transition: background-color var(--tick);
+}
+.luggage-tag:hover{ color: var(--brick); border-color: var(--brick); }
+.luggage-tag.is-picked{
+  background: var(--brick);
+  border-color: var(--brick);
+  color: #FFF4E6;
+}
+.luggage-tag.is-picked::before{ background: #FFF4E6; }
+
+/* the route line itself */
+.route-line{
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2.2rem;
+  position: relative;
+}
+.route-line::before{
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  bottom: 10px;
+  border-left: 3px dashed var(--brick);
+  opacity: 0.55;
+}
+
+.stop{
+  position: relative;
+  padding-bottom: var(--pace-m);
+}
+.stop:last-child{ padding-bottom: 0; }
+
+/* numbered map-pin marker on the line */
+.stop-pin{
+  position: absolute;
+  left: -2.2rem;
+  top: 0.2rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #FFF4E6;
+  background: var(--river);
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  box-shadow: var(--lift-1);
+}
+.stop[data-tags~="day2"] .stop-pin{ background: var(--brick); }
+
+.stop-body{
+  background: var(--paper);
+  border: 1.5px solid var(--hairline);
+  border-radius: var(--curve-m);
+  padding: 1.4rem 1.6rem;
+  max-width: 640px;
+  transition: box-shadow var(--tick), transform var(--tick);
+}
+.stop-body:hover{
+  box-shadow: var(--lift-2);
+  transform: translateX(4px);
+}
+
+.stop-meta{
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
+}
+.stop-day{
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FFF4E6;
+  padding: 0.18rem 0.55rem;
+  border-radius: 3px;
+}
+.stop-day--one{ background: var(--river); }
+.stop-day--two{ background: var(--brick); }
+.stop-when{
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.stop-title{ font-size: 1.35rem; margin-bottom: 0.4rem; }
+.stop-body p{ color: var(--ink-soft); }
+
+/* hidden state used by the JS filter */
+.stop.is-offroute{ display: none; }
+
+.route-empty{
+  margin-top: var(--pace-m);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ----------------------------------------------------------------
+   9. WEEKEND STYLE PICKER + JOURNAL
+   Dark navy interlude section — Contrast against cream sections.
+   ---------------------------------------------------------------- */
+.styles{
+  padding-block: var(--pace-xl);
+  background: #1F2A44;
+  color: #F4E9D8;
+}
+body.night-mode .styles{
+  background: #0F1526;
+}
+.styles .section-title{ color: #FFF4E6; }
+.styles .section-lede{ color: #C0B49C; }
+.kicker-tag--night{ color: var(--gilt); }
+
+.styles-grid{
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--pace-l);
+  align-items: start;
+}
+
+.style-picks{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: var(--pace-m);
+}
+.style-pick{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  font-family: var(--type-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F4E9D8;
+  background: transparent;
+  border: 1.5px solid #435073;
+  border-radius: var(--curve-s);
+  cursor: pointer;
+  transition: border-color var(--tick), background-color var(--tick), color var(--tick);
+}
+.style-pick:hover{ border-color: var(--gilt); color: var(--gilt); }
+.style-pick.is-chosen{
+  background: var(--gilt);
+  border-color: var(--gilt);
+  color: #1F2A44;
+}
+
+/* the journal panel that receives the recommendation */
+.journal{
+  background: #FFF9EF;
+  color: #1F2A44;
+  border-radius: var(--curve-m);
+  padding: var(--pace-m);
+  box-shadow: var(--lift-2);
+  border-left: 6px solid var(--gilt);
+  /* ruled-paper lines */
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 1.9rem,
+    rgba(0, 124, 137, 0.14) 1.9rem,
+    rgba(0, 124, 137, 0.14) calc(1.9rem + 1px)
+  );
+  min-height: 240px;
+}
+.journal-label{
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--river-deep);
+  margin-bottom: 0.4rem;
+}
+.journal-style{
+  font-size: 1.6rem;
+  color: #8F2F1E;
+}
+.journal-note{
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.9rem; /* sits on the ruled lines */
+  color: #3A455F;
+}
+/* small fade when JS swaps the note */
+.journal.is-writing .journal-style,
+.journal.is-writing .journal-note{
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.journal .journal-style,
+.journal .journal-note{
+  opacity: 1;
+  transition: opacity 320ms ease;
+}
+
+/* ----------------------------------------------------------------
+   10. EDITORIAL PLACE FEATURES
+   Alternating image/text rows; a hairline rule separates rows.
+   ---------------------------------------------------------------- */
+.places{ padding-block: var(--pace-xl); }
+
+.feature{
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--pace-l);
+  align-items: center;
+  padding-block: var(--pace-m);
+  border-bottom: 1px solid var(--hairline);
+}
+.feature:last-of-type{ border-bottom: none; }
+/* alternate rows flip image to the right — Alignment stays on the
+   shared grid while rhythm alternates */
+.feature--flip .feature-art{ order: 2; }
+.feature--flip .feature-copy{ order: 1; }
+
+.feature-art{
+  margin: 0;
+  position: relative;
+}
+.feature-art img{
+  border-radius: var(--curve-m);
+  border: 1.5px solid var(--hairline);
+  box-shadow: var(--lift-1);
+  transition: transform var(--tick), box-shadow var(--tick);
+}
+.feature:hover .feature-art img{
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: var(--lift-2);
+}
+
+.feature-title{ font-size: 1.6rem; }
+.feature-copy p{ color: var(--ink-soft); }
+.feature-copy .stamp-row{ margin-top: 0.8rem; }
+
+/* ----------------------------------------------------------------
+   11. MOOD BOARD GALLERY
+   Polaroid tiles with tape corners and slight rotations.
+   ---------------------------------------------------------------- */
+.mood{
+  padding-block: var(--pace-xl);
+  background: var(--sand);
+  border-block: 1.5px solid var(--hairline);
+}
+
+.mood-board{
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pace-m);
+  justify-content: center;
+}
+
+.mood-tile{
+  margin: 0;
+  width: min(300px, 100%);
+  background: #FFFDF8;
+  border: 1px solid var(--hairline);
+  padding: 12px 12px 8px;
+  border-radius: 4px;
+  box-shadow: var(--lift-1);
+  position: relative;
+  transition: transform var(--tick), box-shadow var(--tick);
+}
+body.night-mode .mood-tile{ background: #232D4B; }
+/* tape strip on the top edge */
+.mood-tile::before{
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 84px;
+  height: 20px;
+  background: color-mix(in srgb, var(--gilt) 55%, transparent);
+  transform: translateX(-50%) rotate(-2deg);
+}
+.mood-tile img{ border-radius: 2px; }
+.mood-tile figcaption{
+  font-family: var(--type-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  text-align: center;
+  padding-block: 0.6rem 0.3rem;
+  color: var(--ink-soft);
+}
+/* the scattered rotations */
+.tilt-l{ transform: rotate(-2.2deg); }
+.tilt-r{ transform: rotate(1.8deg); }
+.tilt-l2{ transform: rotate(-1.1deg); }
+.tilt-r2{ transform: rotate(2.4deg); }
+.mood-tile:hover{
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow: var(--lift-2);
+  z-index: 2;
+}
+
+/* ----------------------------------------------------------------
+   12. VIDEO REEL
+   ---------------------------------------------------------------- */
+.reel{
+  padding-block: var(--pace-xl);
+  background: #1F2A44;
+  color: #F4E9D8;
+}
+body.night-mode .reel{ background: #0F1526; }
+.reel .section-title{ color: #FFF4E6; }
+.section-head--light .section-lede{ color: #C0B49C; }
+
+.reel-frame{
+  margin: 0;
+  max-width: 820px;
+}
+.reel-screen{
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--curve-m);
+  overflow: hidden;
+  border: 3px solid var(--gilt);
+  box-shadow: var(--lift-2);
+}
+.reel-screen iframe{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.reel-caption{
+  margin-top: var(--pace-s);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #C0B49C;
+  max-width: 640px;
+}
+
+/* ----------------------------------------------------------------
+   13. MARGIN-NOTE TIPS
+   Two-column notebook spread; each note has a glyph and a
+   dotted leader under the title.
+   ---------------------------------------------------------------- */
+.notes{ padding-block: var(--pace-xl); }
+
+.notes-spread{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pace-m) var(--pace-l);
+}
+
+.margin-note{
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: var(--pace-s);
+  align-items: start;
+}
+.margin-glyph{
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--brick);
+  background: var(--sand);
+  border: 1.5px solid var(--hairline);
+  border-radius: 50% 50% 50% 6px;
+}
+.margin-note:nth-child(even) .margin-glyph{ color: var(--river); }
+.margin-title{
+  min-width: 0;
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+  /* dotted leader line after the title text */
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.margin-title::after{
+  content: "";
+  flex: 1;
+  border-bottom: 2px dotted var(--hairline);
+  transform: translateY(-4px);
+}
+.margin-note p{
+  grid-column: 2 / -1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+}
+
+/* ----------------------------------------------------------------
+   14. TRIP INTEREST SLIP (CONTACT)
+   ---------------------------------------------------------------- */
+.plan{
+  padding-block: var(--pace-xl);
+  background: var(--sand);
+  border-top: 1.5px solid var(--hairline);
+}
+
+.plan-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--pace-l);
+  align-items: start;
+}
+
+.plan-points{
+  list-style: none;
+  padding: 0;
+  margin: var(--pace-m) 0 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.plan-points li{
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--ink-soft);
+}
+.plan-points li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 10px;
+  height: 10px;
+  background: var(--gilt);
+  border-radius: 50% 50% 50% 2px;
+  transform: rotate(-45deg);
+}
+
+/* the slip itself — a paper form on the sand background */
+.slip{
+  background: var(--paper);
+  border: 1.5px solid var(--hairline);
+  border-top: 6px solid var(--brick);
+  border-radius: var(--curve-m);
+  padding: var(--pace-m);
+  box-shadow: var(--lift-2);
+}
+.slip-title{
+  font-size: 1.45rem;
+  padding-bottom: var(--pace-s);
+  border-bottom: 2px dashed var(--hairline);
+  margin-bottom: var(--pace-m);
+}
+
+.slip-field{ margin-bottom: var(--pace-s); }
+.slip-duo{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pace-s);
+}
+
+.slip-field label{
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.35rem;
+}
+.slip-field input,
+.slip-field select,
+.slip-field textarea{
+  width: 100%;
+  font-family: var(--type-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--sand);
+  border: 1.5px solid var(--hairline);
+  border-radius: var(--curve-s);
+  padding: 0.7rem 0.85rem;
+  transition: border-color var(--tick), box-shadow var(--tick);
+}
+.slip-field textarea{ resize: vertical; }
+.slip-field input:focus,
+.slip-field select:focus,
+.slip-field textarea:focus{
+  outline: none;
+  border-color: var(--river);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--river) 22%, transparent);
+}
+/* invalid state set by JS validation */
+.slip-field .is-wrong{
+  border-color: var(--brick);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brick) 18%, transparent);
+}
+.slip-error{
+  min-height: 1.1rem;
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brick);
+}
+
+.slip-send{ width: 100%; margin-top: 0.4rem; }
+
+.slip-success{
+  margin: var(--pace-s) 0 0;
+  padding: 0.9rem 1.1rem;
+  font-weight: 700;
+  color: var(--river-deep);
+  background: color-mix(in srgb, var(--river) 12%, var(--paper));
+  border: 1.5px dashed var(--river);
+  border-radius: var(--curve-s);
+}
+body.night-mode .slip-success{ color: var(--river); }
+
+/* ----------------------------------------------------------------
+   15. FOOTER
+   ---------------------------------------------------------------- */
+.basefoot{
+  background: #141C33;
+  color: #C0B49C;
+  padding-top: var(--pace-l);
+}
+.basefoot .wordmark--foot{
+  margin: 0 0 var(--pace-s);
+  color: var(--gilt);
+}
+.basefoot .wordmark-text{ color: #FFF4E6; }
+.basefoot .wordmark-text em{ color: var(--gilt); }
+
+.basefoot-grid{
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--pace-l);
+  padding-bottom: var(--pace-l);
+}
+.basefoot-head{
+  font-family: var(--type-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gilt);
+  margin-bottom: var(--pace-s);
+}
+.basefoot-line{ font-size: 0.92rem; }
+.basefoot-links{
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+.basefoot-links a{
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: #C0B49C;
+  transition: color var(--tick);
+}
+.basefoot-links a:hover{ color: #FFF4E6; }
+
+.social-row{
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+.social-dot{
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #F4E9D8;
+  border: 1.5px solid #33405F;
+  border-radius: 50%;
+  transition: border-color var(--tick), color var(--tick);
+}
+.social-dot:hover{ border-color: var(--gilt); color: var(--gilt); }
+
+.basefoot-bottom{
+  border-top: 1px solid #26314F;
+  padding-block: var(--pace-s);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------
+   16. BACK-TO-TOP & APPEAR ANIMATION
+   ---------------------------------------------------------------- */
+.rise-btn{
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #FFF4E6;
+  background: var(--river);
+  border: none;
+  border-radius: 50% 50% 50% 6px;
+  box-shadow: var(--lift-2);
+  cursor: pointer;
+  transition: background-color var(--tick), transform var(--tick);
+}
+.rise-btn:hover{
+  background: var(--river-deep);
+  transform: translateY(-3px);
+}
+
+/* sections drift up as they enter the viewport (JS + IO) */
+[data-drift]{
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+[data-drift].has-arrived{
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce){
+  [data-drift]{ opacity: 1; transform: none; }
+}
+
+/* ----------------------------------------------------------------
+   17. RESPONSIVE BREAKPOINTS
+   ---------------------------------------------------------------- */
+/* --- tablet: ≤ 900px ------------------------------------------ */
+@media (max-width: 900px){
+  .cover-grid,
+  .styles-grid,
+  .plan-grid{
+    grid-template-columns: 1fr;
+  }
+  .cover{ padding-top: var(--pace-l); }
+  .cover-art{ max-width: 560px; }
+  .feature,
+  .feature--flip{
+    grid-template-columns: 1fr;
+    gap: var(--pace-m);
+  }
+  .feature--flip .feature-art{ order: 0; }
+  .feature--flip .feature-copy{ order: 1; }
+  .field-note--shift{ margin-left: clamp(0rem, 6vw, 3rem); }
+
+  /* mobile navigation drawer */
+  .menu-toggle{ display: flex; }
+  .trail-nav{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: var(--pace-s) 1.25rem var(--pace-m);
+    background: var(--paper);
+    border-bottom: 2px solid var(--gilt);
+    box-shadow: var(--lift-2);
+    /* closed by default */
+    display: none;
+  }
+  body.menu-open .trail-nav{ display: flex; }
+  .trail-link{ font-size: 1.05rem; padding-block: 0.45rem; }
+  .nav-plan{ margin-top: 0.4rem; }
+}
+
+/* --- mobile: ≤ 600px ------------------------------------------ */
+@media (max-width: 600px){
+  body{ font-size: 1rem; }
+  .ticket-strip{ flex-direction: column; }
+  .ticket:first-child{ border-radius: var(--curve-m) var(--curve-m) 0 0; }
+  .ticket:last-child{ border-radius: 0 0 var(--curve-m) var(--curve-m); }
+  .ticket-join{
+    width: auto;
+    border-left: none;
+    border-top: 2px dashed var(--gilt);
+    margin: 0 12px;
+  }
+  .notes-spread{ grid-template-columns: 1fr; }
+  .slip-duo{ grid-template-columns: 1fr; gap: 0; }
+  .style-picks{ grid-template-columns: 1fr 1fr; }
+  .note-trail{ padding-left: 1.6rem; }
+  .note-pin{ left: -2.3rem; width: 30px; height: 30px; }
+  .field-note--shift{ margin-left: 0; }
+  .route-line{ padding-left: 1.9rem; }
+  .stop-pin{ left: -1.9rem; width: 32px; height: 32px; }
+  .cover-frame{ inset: -10px -10px 10px 10px; }
+  .mood-tile{ width: 100%; }
+
+  /* Stack footer content on narrow screens to prevent squeezed text
+     and horizontal overflow. */
+  .basefoot-grid{
+    grid-template-columns: 1fr;
+    gap: var(--pace-m);
+  }
+  .basefoot-brand,
+  .basefoot-nav,
+  .basefoot-social{
+    min-width: 0;
+  }
+  .basefoot-line{
+    max-width: 32rem;
+  }
+  .social-row{
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ----------------------------------------------------------------
+   18. REAL DESTINATION PHOTOS (progressive enhancement)
+   Figures carrying [data-photo] get a real photo injected by
+   script.js. If the JPG loads, the figure gains .has-photo and the
+   photo replaces the illustration; if the file is missing, the
+   original SVG artwork simply stays — the page is never broken.
+   A gentle warm filter keeps photos inside the heritage palette
+   (Repetition: same treatment on every photo).
+   ---------------------------------------------------------------- */
+.live-photo{
+  display: none;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--curve-m);
+  border: 1.5px solid var(--hairline);
+  box-shadow: var(--lift-1);
+  /* warm heritage grade so photos sit beside the brick/gilt palette */
+  filter: sepia(0.16) saturate(0.95) contrast(0.98);
+}
+figure.has-photo .live-photo{ display: block; }
+figure.has-photo .art-fallback{ display: none; }
+
+.cover-art .live-photo{ aspect-ratio: 920 / 600; box-shadow: var(--lift-2); }
+.feature-art .live-photo{ aspect-ratio: 480 / 320; transition: transform var(--tick), box-shadow var(--tick); }
+.feature:hover .feature-art .live-photo{
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: var(--lift-2);
+}
+.mood-tile .live-photo{ aspect-ratio: 400 / 300; border-radius: 2px; border: none; box-shadow: none; }
+
+body.night-mode .live-photo{
+  filter: sepia(0.1) saturate(0.85) brightness(0.88);
+}
+
+/* ----------------------------------------------------------------
+   19. CHECK-IN COORDINATES
+   Sample GPS cards styled like baggage-claim tickets: name row,
+   category stamp, dotted fact rows, monospace coordinates, and a
+   copy button (Proximity: each card groups one spot's facts).
+   ---------------------------------------------------------------- */
+.checkins{
+  padding-block: var(--pace-xl);
+  background: var(--paper);
+}
+
+.coord-grid{
+  list-style: none;
+  margin: var(--pace-l) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--pace-m);
+}
+
+.coord-card{
+  background: #FFFDF8;
+  border: 1.5px solid var(--hairline);
+  border-top: 4px solid var(--gilt);
+  border-radius: var(--curve-s);
+  box-shadow: var(--lift-1);
+  padding: var(--pace-s) var(--pace-s) var(--pace-m);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+body.night-mode .coord-card{ background: #232D4B; }
+
+.coord-top{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.coord-name{
+  font-family: var(--type-display);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.coord-facts{
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.coord-facts > div{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8rem;
+  border-bottom: 1px dashed var(--hairline);
+  padding-bottom: 0.35rem;
+}
+.coord-facts dt{
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.coord-facts dd{
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: right;
+}
+.coord-value{
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--river-deep);
+}
+body.night-mode .coord-value{ color: var(--river); }
+
+.coord-note{
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.coord-copy{
+  margin-top: auto;
+  align-self: flex-start;
+  font: 700 0.78rem/1 var(--type-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--river-deep);
+  background: transparent;
+  border: 1.5px solid var(--river-deep);
+  border-radius: var(--curve-s);
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  transition: background var(--tick), color var(--tick);
+}
+.coord-copy:hover,
+.coord-copy:focus-visible{
+  background: var(--river-deep);
+  color: var(--paper);
+}
+.coord-copy.is-copied{
+  border-color: var(--gilt);
+  background: var(--gilt);
+  color: var(--ink);
+}
+body.night-mode .coord-copy{ color: var(--river); border-color: var(--river); }
+body.night-mode .coord-copy:hover,
+body.night-mode .coord-copy:focus-visible{ background: var(--river); color: var(--ink); }
+body.night-mode .coord-copy.is-copied{ background: var(--gilt); border-color: var(--gilt); color: #1B2340; }
+
+/* polite confirmation line under the grid */
+.coord-status{
+  margin: var(--pace-s) 0 0;
+  min-height: 1.4em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--river-deep);
+}
+body.night-mode .coord-status{ color: var(--river); }
+
+/* video fallback link + footer student credit */
+.reel-link{
+  color: var(--gilt);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.basefoot-credit{
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+}
+.basefoot-credit a{
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

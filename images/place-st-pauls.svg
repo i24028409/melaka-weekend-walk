@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="St Paul's Hill church ruins illustration">
+  <rect width="480" height="320" fill="#FFF4E6"/>
+  <path d="M0 250 Q240 170 480 250 L480 320 L0 320 Z" fill="#8FBF6B"/>
+  <path d="M0 250 Q240 170 480 250" fill="none" stroke="#4A3B2A" stroke-width="3"/>
+  <g stroke="#4A3B2A" stroke-width="3">
+    <path d="M180 226 L184 96 L296 96 L300 226 Z" fill="#D8CBB0"/>
+    <path d="M184 96 L240 56 L296 96 Z" fill="#C9B893"/>
+    <path d="M214 226 L214 160 a26 26 0 0 1 52 0 L266 226 Z" fill="#6E5A40"/>
+    <rect x="196" y="120" width="20" height="28" fill="#6E5A40" rx="10"/>
+    <rect x="264" y="120" width="20" height="28" fill="#6E5A40" rx="10"/>
+  </g>
+  <g stroke="#4A3B2A" stroke-width="3">
+    <rect x="120" y="180" width="26" height="46" fill="#D8CBB0"/>
+    <rect x="334" y="184" width="26" height="42" fill="#D8CBB0"/>
+  </g>
+  <circle cx="392" cy="70" r="34" fill="#D9A441"/>
+  <path d="M40 292 H440" stroke="#007C89" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <g fill="#B9442F" stroke="#FFF4E6" stroke-width="2">
+    <circle cx="40" cy="292" r="8"/>
+    <circle cx="440" cy="292" r="8"/>
+  </g>
+</svg>

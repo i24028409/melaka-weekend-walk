@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Heritage cafe street illustration">
+  <rect width="480" height="320" fill="#FFF4E6"/>
+  <g stroke="#1F2A44" stroke-width="3">
+    <rect x="60" y="70" width="360" height="180" fill="#F6E7D0"/>
+    <rect x="60" y="70" width="360" height="26" fill="#007C89"/>
+    <path d="M60 96 h360 l-18 34 h-324 Z" fill="#B9442F"/>
+    <path d="M78 130 h324" stroke="#FFF4E6" stroke-width="4" stroke-dasharray="26 18"/>
+    <rect x="96" y="150" width="70" height="100" fill="#1F2A44" opacity="0.85"/>
+    <rect x="200" y="150" width="80" height="100" fill="#6E4A2F"/>
+    <circle cx="240" cy="204" r="6" fill="#D9A441"/>
+    <rect x="312" y="150" width="70" height="100" fill="#1F2A44" opacity="0.85"/>
+  </g>
+  <!-- cafe table -->
+  <g stroke="#1F2A44" stroke-width="3">
+    <circle cx="120" cy="272" r="20" fill="#D9A441"/>
+    <line x1="120" y1="292" x2="120" y2="312"/>
+    <rect x="158" y="270" width="18" height="42" fill="#B9442F"/>
+  </g>
+  <g stroke="#1F2A44" stroke-width="3">
+    <path d="M350 268 h44 v14 a22 22 0 0 1 -44 0 Z" fill="#FFF4E6"/>
+    <path d="M394 272 q16 4 0 14" fill="none"/>
+    <path d="M362 258 q4 -8 0 -14 M382 258 q4 -8 0 -14" fill="none" stroke="#007C89"/>
+  </g>
+  <path d="M40 312 H320" stroke="#007C89" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+</svg>

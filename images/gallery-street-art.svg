@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Street art wall illustration">
+  <rect width="400" height="300" fill="#F0E2C8"/>
+  <rect x="0" y="252" width="400" height="48" fill="#E0CBA4"/>
+  <g stroke="#1F2A44" stroke-width="3">
+    <rect x="40" y="40" width="150" height="180" fill="#007C89"/>
+    <path d="M60 190 q40 -80 110 -30" fill="none" stroke="#FFF4E6" stroke-width="6"/>
+    <circle cx="115" cy="110" r="30" fill="#D9A441"/>
+    <path d="M100 110 q15 20 30 0" fill="none" stroke="#1F2A44" stroke-width="4"/>
+    <circle cx="105" cy="102" r="4" fill="#1F2A44"/>
+    <circle cx="125" cy="102" r="4" fill="#1F2A44"/>
+  </g>
+  <g stroke="#1F2A44" stroke-width="3">
+    <rect x="220" y="60" width="140" height="160" fill="#B9442F"/>
+    <path d="M240 200 L280 120 L310 170 L336 110 L352 200 Z" fill="#FFF4E6"/>
+    <circle cx="330" cy="90" r="14" fill="#D9A441"/>
+  </g>
+  <!-- bicycle prop -->
+  <g stroke="#1F2A44" stroke-width="3" fill="none">
+    <circle cx="90" cy="262" r="18"/>
+    <circle cx="150" cy="262" r="18"/>
+    <path d="M90 262 L112 232 L138 232 L150 262 M112 232 L122 262 L90 262"/>
+  </g>
+</svg>
